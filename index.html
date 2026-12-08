@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Facu Decaminada</title>
+<meta name="claude:search" content="Portfolio de un creador de contenido UGC de Buenos Aires, con foto, bio, reels con más vistas, servicios, marcas y una galería de videos verticales que se reproducen en la página. Estética oscura y sobria con acento dorado y tipografía Cal Sans, estilo media kit o sitio de creador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's media kit, calm and confident
+   IDEA a screening room: the work is projected, everything else steps back
+   PICTURE his B&W portrait large, then the videos themselves as 9:16 posters
+   COLOUR fixed night: #0e0e0d ground, #171614 panel, #f2ede4 ink, gold #c9a24a
+   TYPE Cal Sans (name, headings, figures) + Inter (text)
+   LAYOUT laptop: name left over portrait right; phone: name, portrait, bio, CTAs */
+:root{color-scheme:dark;--bg:#0e0e0d;--pan:#171614;--line:#2a2824;--ink:#f2ede4;--mut:#a39c90;--gold:#c9a24a;--gold2:#e2bf6a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cal Sans',Inter,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0;font-weight:400;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.kick{color:var(--gold);font-weight:600;font-size:15px;margin:0 0 14px}
+.h2{font-size:clamp(28px,3.6vw,44px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.zoom{transform:scale(.94)}
+.js .rv.in{opacity:1;transform:none}
+
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.13),transparent 62%);pointer-events:none;z-index:1;opacity:0;transform:translate3d(var(--x,-999px),var(--y,-999px),0);transition:opacity .4s}
+.glow.on{opacity:1}
+header.band{position:relative;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.orb.a{width:620px;height:620px;left:-160px;top:-180px;background:radial-gradient(circle,rgba(201,162,74,.16),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.orb.b{width:520px;height:520px;right:-140px;bottom:-200px;background:radial-gradient(circle,rgba(226,191,106,.10),transparent 65%);animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(90px,50px,0) scale(1.12)}100%{transform:translate3d(-40px,110px,0) scale(.95)}}
+.portrait img{animation:floaty 7s ease-in-out infinite;transform-origin:50% 40%}
+@keyframes floaty{0%,100%{transform:scale(1.05) translateY(0)}50%{transform:scale(1.08) translateY(-10px)}}
+.tick{overflow:hidden;border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.tick div{display:inline-flex;gap:48px;padding-right:48px;animation:tick 28s linear infinite}
+.tick span{font-family:'Cal Sans',sans-serif;font-size:clamp(22px,3vw,34px);color:var(--mut)}
+.tick span:nth-child(even){color:var(--gold)}
+.tick:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+.pb::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold2);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+[data-tilt]{transition:transform .25s ease-out,box-shadow .25s;will-change:transform}
+.js [data-tilt].rv.in{transition:transform .25s ease-out,box-shadow .25s,opacity .8s;transition-delay:0s}
+[data-tilt]:hover{box-shadow:0 24px 60px -20px rgba(201,162,74,.35)}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.tile video.ok{opacity:1}
+.stat b{transition:transform .3s,color .3s;display:inline-block}
+.stat:hover b{transform:scale(1.08);color:var(--gold2)}
+nav ul a{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
+nav ul a:hover{background-size:100% 1px}
+.s{transition:background .3s}
+.s:hover{background:#1d1b18}
+.s h3{transition:color .3s}
+.s:hover h3{color:var(--gold2)}
+.brands span{transition:color .3s,transform .3s;display:inline-block}
+.brands span:hover{color:var(--gold2);transform:translateY(-3px)}
+.btn,.link{will-change:transform}
+.btn{transition:background .2s,border-color .2s,color .2s,transform .25s ease-out}
+@media (hover:none){.glow{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(14,14,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font-family:'Cal Sans',sans-serif;font-weight:400;font-size:17px;text-decoration:none}
+.logo i{font-style:normal;color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mut);font-size:15px;font-weight:500}
+nav ul a:hover{color:var(--ink)}
+</style>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#inicio">Facon<i>Play</i></a>
+  <ul><li><a href="#trabajos">Trabajos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#sobre">Sobre mí</a></li><li><a href="#contacto">Contacto</a></li></ul>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,84px)}
+.lead{font-size:19px;color:var(--mut);margin:22px 0 0;max-width:34em}
+.lead b{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:#14110a}
+.btn.solid:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn:not(.solid):hover{border-color:var(--gold)}
+.portrait{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#000}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.portrait figcaption{position:absolute;left:16px;bottom:16px;background:rgba(14,14,13,.78);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.portrait figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.portrait{max-width:440px}}
+</style>
+<header class="band" id="inicio"><span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><div class="wrap hero">
+  <div>
+    <p class="kick">Creador de contenido UGC · Buenos Aires</p>
+    <h1>Facundo Decaminada</h1>
+    <p class="lead"><b>Humor de oficina para los que laburan (y juegan)</b> y lo que no sabías de los juegos que te marcaron. Hace más de 10 años que hago contenido para marcas.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#trabajos">Ver trabajos</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </div>
+  </div>
+  <figure class="portrait"><img src="facu.jpg" alt="Retrato en blanco y negro de Facundo Decaminada"><figcaption>Cofundador de @verticecreadores</figcaption></figure>
+</div></header>
+
+<style>
+.stats{border-block:1px solid var(--line);background:var(--pan)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stat{padding:28px 18px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:'Cal Sans',sans-serif;font-weight:400;color:var(--gold);font-size:clamp(26px,3vw,38px);line-height:1;white-space:nowrap}
+.stat span{display:block;margin-top:10px;color:var(--mut);font-size:14px;line-height:1.4}
+.src{margin:0;padding:0 0 18px;color:var(--mut);font-size:13px}
+@media(max-width:860px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0;border-top:1px solid var(--line);padding-left:0}.stat:nth-child(-n+2){border-top:0}}
+</style>
+<main id="main" tabindex="-1">
+<section class="stats" aria-label="Resultados en Instagram"><div class="wrap">
+  <div class="stat" role="group" aria-label="1,09 M vistas · "Perdón Dora, no te supe valorar""><b aria-hidden="true">1,09 M</b><span aria-hidden="true">vistas · "Perdón Dora, no te supe valorar"</span></div>
+  <div class="stat" role="group" aria-label="556 mil vistas · "Meeting con los de marketing""><b aria-hidden="true">556 mil</b><span aria-hidden="true">vistas · "Meeting con los de marketing"</span></div>
+  <div class="stat" role="group" aria-label="457 mil vistas · "No jodas Carlos, no te van a ascender""><b aria-hidden="true">457 mil</b><span aria-hidden="true">vistas · "No jodas Carlos, no te van a ascender"</span></div>
+  <div class="stat" role="group" aria-label="393 mil vistas · "Ya usás la IA en tu laburo""><b aria-hidden="true">393 mil</b><span aria-hidden="true">vistas · "Ya usás la IA en tu laburo"</span></div>
+  <div class="stat" role="group" aria-label="72 mil envíos de un solo reel ("Perdón Dora")"><b aria-hidden="true">72 mil</b><span aria-hidden="true">envíos de un solo reel ("Perdón Dora")</span></div>
+</div><div class="wrap"><p class="src">Métricas de Instagram de @faconplay.</p></div></section>
+<div class="tick" aria-hidden="true"><div><span>Sony</span><span>Red Bull</span><span>Samsung</span><span>Panasonic</span><span>adidas</span><span>Mi Gusto</span><span>UGC</span><span>Humor de oficina</span><span>Gaming</span><span>Cine</span></div><div><span>Sony</span><span>Red Bull</span><span>Samsung</span><span>Panasonic</span><span>adidas</span><span>Mi Gusto</span><span>UGC</span><span>Humor de oficina</span><span>Gaming</span><span>Cine</span></div></div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head p{margin:0;color:var(--mut);max-width:40ch}
+.wide{display:block;position:relative;width:100%;border:0;padding:0;margin:0 0 20px;border-radius:16px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:16/9;color:var(--ink);text-align:left}
+.wide img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .3s,transform .6s}
+.wide:hover img{opacity:1;transform:scale(1.02)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tile{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:9/16;color:var(--ink);text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.shade{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.shade small{display:block;color:var(--gold2);font-size:12.5px;font-weight:600}
+.shade strong{display:block;font-size:15px;font-weight:600;line-height:1.25;margin-top:2px}
+.wide .shade{padding:60px 24px 22px}
+.wide .shade strong{font-family:'Cal Sans',sans-serif;font-size:clamp(20px,2.6vw,30px)}
+.pb{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(14,14,13,.6);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.pb::after{content:"";margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.wide .pb{top:auto;bottom:24px;right:24px;width:60px;height:60px;background:var(--gold);border:0}
+.wide .pb::after{border-left-color:#14110a;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="band" id="trabajos"><div class="wrap">
+  <div class="head">
+    <div><p class="kick">Trabajos</p><h2 class="h2">Videos para marcas y FaconPlay</h2></div>
+    <p>UGC, unboxings, tutoriales y curiosidades de gaming y cine. Tocá cualquiera para verlo acá.</p>
+  </div>
+  <button class="wide" data-v="reel" aria-label="Reproducir: Mi reel de Marcas"><img src="v/reel.jpg" alt=""><span class="shade"><small>Reel</small><strong>Mi reel de Marcas</strong></span><span class="pb"></span></button>
+  <div class="tiles" id="tiles"></div>
+  <div class="wcta"><p>¿Querés un video así para tu marca?</p><a class="btn solid" href="#contacto">Pedí tu propuesta</a></div>
+</div></section>
+
+<style>
+.serv{background:var(--pan);border-block:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:32px}
+.s{background:var(--bg);padding:26px 22px}
+.s h3{font-size:17px;margin-bottom:10px}
+.s p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="band serv" id="servicios"><div class="wrap">
+  <p class="kick">Servicios</p><h2 class="h2">Qué puedo hacer por tu marca</h2>
+  <div class="sgrid">
+    <div class="s"><h3>Videos UGC</h3><p>Para tus redes o tus anuncios, con el producto adentro de una situación real.</p></div>
+    <div class="s"><h3>Guiones</h3><p>Escritos en español rioplatense. Ya los hice para el teclado Redragon K630 y el mouse Logitech MX Master 3S.</p></div>
+    <div class="s"><h3>Unboxings y tutoriales</h3><p>El producto explicado a cámara, paso a paso.</p></div>
+    <div class="s"><h3>Humor y gaming</h3><p>Sketches de oficina y curiosidades de videojuegos, cine y cultura pop.</p></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about p{margin:0 0 16px;font-size:17px}
+.about p.m{color:var(--mut)}
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px}
+.brands span{font-family:'Cal Sans',sans-serif;font-size:clamp(20px,2.4vw,28px);color:var(--ink);opacity:.9}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre"><div class="wrap about">
+  <div>
+    <p class="kick">Sobre mí</p>
+    <h2 class="h2" style="margin-bottom:24px">Hola, soy Facu</h2>
+    <p>Creador de contenido de Buenos Aires. Hace más de 10 años que hago UGC para marcas.</p>
+    <p class="m">En @faconplay mezclo humor de oficina con curiosidades de videojuegos, cine y cultura pop, para un público de toda Latinoamérica. Además soy cofundador de Vértice, una academia de creación de videos para creadores.</p>
+  </div>
+  <div>
+    <p class="kick">Marcas con las que trabajé</p>
+    <div class="brands"><span>Sony</span><span>Red Bull</span><span>Samsung</span><span>Panasonic</span><span>adidas</span><span>Mi Gusto</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--gold);color:#14110a}
+.contact .kick{color:#14110a;opacity:.7}
+.contact h2{font-size:clamp(32px,5vw,60px);max-width:16ch}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.link{display:block;padding:20px 22px;border-radius:14px;background:#14110a;color:var(--ink);text-decoration:none;transition:transform .2s}
+.link:hover{transform:translateY(-2px)}
+.link small{display:block;color:var(--gold2);font-weight:600;font-size:13px}
+.link strong{display:block;margin-top:6px;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+footer{padding:22px 0;color:var(--mut);font-size:14px}
+@media(max-width:780px){.links{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contacto"><div class="wrap">
+  <p class="kick">Contacto</p>
+  <h2>¿Hacemos algo para tu marca?</h2>
+  <div class="links">
+    <div class="link mail"><small>Mail</small><strong>facundo.decaminada@gmail.com</strong><span class="mrow"><a href="mailto:facundo.decaminada@gmail.com">Escribir</a><button type="button" id="copy">Copiar mail</button><span id="copied" role="status" aria-live="polite"></span></span></div>
+    <a class="link" href="https://www.instagram.com/faconplay/"><small>Instagram</small><strong>@faconplay</strong></a>
+    <a class="link" href="https://www.instagram.com/verticecreadores/"><small>Academia Vértice</small><strong>@verticecreadores</strong></a>
+  </div>
+</div></section>
+</main>
+<a class="fab" id="fab" href="#contacto">Trabajemos juntos</a>
+<footer><div class="wrap">Facundo Decaminada · FaconPlay · Buenos Aires</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:56px 16px 16px}
+.lb.on{display:flex}
+.lb video{max-width:100%;max-height:100%;border-radius:12px;background:#000}
+.lb .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb .t{position:absolute;top:20px;left:20px;right:70px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt" hidden>
+  <span class="t" id="lbt"></span>
+  <button class="x" id="lbx" aria-label="Cerrar">×</button>
+  <video id="lbv" controls playsinline preload="none"></video>
+</div>
+
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--gold);color:#14110a;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:9}
+nav ul a{display:inline-flex;align-items:center;min-height:44px}
+.tick:focus-within div{animation-play-state:paused}
+.btn{transition:background .2s,border-color .2s,color .2s,transform .25s ease-out}
+.btn.solid{position:relative;overflow:hidden}
+.btn.solid::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.wcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(201,162,74,.12),transparent 60%)}
+.wcta p{margin:0;font-family:'Cal Sans',sans-serif;font-size:clamp(20px,2.4vw,28px)}
+.mail .mrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mail .mrow a,.mail .mrow button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.mail .mrow a:hover,.mail .mrow button:hover{border-color:var(--gold2);color:var(--gold2)}
+#copied{color:var(--gold2);font-size:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:8;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--gold);color:#14110a;font-weight:700;text-decoration:none;box-shadow:0 12px 40px -10px rgba(201,162,74,.6);transform:translateY(120px);opacity:0;transition:transform .4s,opacity .4s}
+.fab::before{content:"";width:9px;height:9px;border-radius:50%;background:#14110a;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.fab.show{transform:none;opacity:1}
+.fab.hide{transform:translateY(120px);opacity:0}
+@media (prefers-reduced-motion:reduce){.btn.solid::after{display:none}}
+</style>
+<script>
+{
+const W=[
+['presentacion','Presentación','Quién soy y qué hago'],
+['mi-gusto','UGC · Mi Gusto','La Sagrada'],
+['uboxing','Unboxing','Unboxing de producto'],
+['tuto','Tutorial','Tutorial a cámara'],
+['mundial','UGC','Mundial'],
+['podcast','Podcast','Podcast'],
+['daft-punk','FaconPlay · cine','Daft Punk: Electroma'],
+['konami','FaconPlay · gaming','Konami code'],
+['sable','FaconPlay','Sable de luz'],
+['combos','FaconPlay','Combos']];
+const names={reel:'Mi reel de Marcas'};
+W.forEach(w=>names[w[0]]=w[2]);
+document.getElementById('tiles').innerHTML=W.map(w=>'<button class="tile" data-v="'+w[0]+'" aria-label="Reproducir: '+w[2]+'"><img src="v/'+w[0]+'.jpg" alt="" loading="lazy"><span class="shade"><small>'+w[1]+'</small><strong>'+w[2]+'</strong></span><span class="pb"></span></button>').join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+const groups=[['.kick,.h2,.hero h1,.lead,.ctas,.head p,.about p,.contact h2',0],['.stat',.1],['.tile',.07],['.s',.1],['.brands span',.08],['.link',.1]];
+groups.forEach(([sel,step])=>{const seen=new Map();document.querySelectorAll(sel).forEach(el=>{const par=el.parentElement;const i=seen.get(par)||0;seen.set(par,i+1);el.classList.add('rv');el.style.setProperty('--d',(i*step).toFixed(2)+'s');});});
+document.querySelectorAll('.portrait,.wide').forEach(el=>el.classList.add('rv','zoom'));
+const count=b=>{const t=b.textContent.trim();const m=t.match(/^([\d.,]+)(.*)$/);if(!m||reduce)return;const dec=(m[1].split(',')[1]||'').length;const val=parseFloat(m[1].replace(/\./g,'').replace(',','.'));const suf=m[2];const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1400);const e=1-Math.pow(1-k,3);b.textContent=(val*e).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
+const reveal=el=>{el.classList.add('in');if(el.classList.contains('stat')){const b=el.querySelector('b');if(b&&!b.dataset.done){b.dataset.done=1;count(b);}}};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el));}
+else document.querySelectorAll('.rv').forEach(reveal);
+
+
+const prog=document.getElementById('prog'),fab=document.getElementById('fab'),hero=document.getElementById('inicio'),ct=document.getElementById('contacto');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',h>0?(scrollY/h).toFixed(3):0);const past=hero.getBoundingClientRect().bottom<0;const atC=ct.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',past&&!atC);};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText('facundo.decaminada@gmail.com');o.textContent='Copiado';}catch(e){o.textContent='No se pudo copiar: seleccioná el mail';}setTimeout(()=>o.textContent='',2500);});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine&&!reduce){
+const calm=()=>false;
+const g=document.getElementById('glow');
+addEventListener('pointermove',e=>{if(calm())return;g.style.setProperty('--x',e.clientX+'px');g.style.setProperty('--y',e.clientY+'px');g.classList.add('on');},{passive:true});
+document.addEventListener('pointerleave',()=>g.classList.remove('on'));
+document.querySelectorAll('.tile,.wide,.portrait,.stat,.s,.link').forEach(el=>{el.setAttribute('data-tilt','');
+el.addEventListener('pointermove',e=>{if(calm())return;const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const m=el.classList.contains('wide')?4:8;el.style.transform='perspective(900px) rotateY('+(x*m)+'deg) rotateX('+(-y*m)+'deg) scale(1.02)';});
+el.addEventListener('pointerleave',()=>{el.style.transform='';});});
+document.querySelectorAll('.btn').forEach(el=>{el.addEventListener('pointermove',e=>{if(calm())return;const r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)';});el.addEventListener('pointerleave',()=>{el.style.transform='';});});
+document.querySelectorAll('.tile').forEach(t=>{let vid;t.addEventListener('pointerenter',()=>{if(calm())return;vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.preload='auto';vid.src='v/'+t.dataset.v+'.mp4';vid.addEventListener('playing',()=>vid.classList.add('ok'));t.insertBefore(vid,t.querySelector('.shade'));vid.play().catch(()=>{});});
+t.addEventListener('pointerleave',()=>{if(vid){vid.pause();vid.remove();vid=null;}});});
+}
+setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)reveal(el);}),1500);
+
+const lb=document.getElementById('lb'),v=document.getElementById('lbv'),t=document.getElementById('lbt');
+let last=null;const open=id=>{last=document.activeElement;t.textContent=names[id]||'';v.poster='v/'+id+'.jpg';v.src='v/'+id+'.mp4';lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus();v.play().catch(()=>{});};
+const close=()=>{v.pause();v.removeAttribute('src');v.load();lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';if(last)last.focus();};
+lb.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[document.getElementById('lbx'),v];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)open(b.dataset.v);});
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+}
+</script>
+</body>
+</html>
